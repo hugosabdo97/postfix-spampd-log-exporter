@@ -1,0 +1,16 @@
+[Unit]
+Description=Mail (Postfix & Spampd) Prometheus Exporter
+After=network.target rsyslog.service spampd.service postfix.service
+
+[Service]
+Type=simple
+User=root
+# Bind to a private/mesh address reachable by Prometheus. Never 0.0.0.0 on a public MX.
+Environment=MAIL_EXPORTER_BIND=127.0.0.1
+Environment=MAIL_EXPORTER_PORT=9614
+ExecStart=/usr/bin/python3 /opt/mail-exporter/mail_exporter.py
+Restart=always
+RestartSec=5
+
+[Install]
+WantedBy=multi-user.target

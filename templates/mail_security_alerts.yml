@@ -1,0 +1,29 @@
+groups:
+  - name: mail_security_alerts
+    rules:
+      - alert: MailServerExporterDown
+        expr: mail_exporter_up == 0
+        for: 3m
+        labels:
+          severity: critical
+        annotations:
+          summary: "Mail security exporter is down"
+          description: "Prometheus cannot scrape mail exporter on box-mx (100.73.22.123:9614)."
+
+      - alert: HighSpamVolumeWarning
+        expr: rate(spampd_message_total{result="spam"}[10m]) > 0.5
+        for: 5m
+        labels:
+          severity: warning
+        annotations:
+          summary: "High volume of incoming spam detected"
+          description: "Spampd is identifying elevated spam traffic on mail gateway."
+
+      - alert: MassiveSmtpRejects
+        expr: rate(postfix_smtpd_reject_reasons_total[5m]) > 2
+        for: 5m
+        labels:
+          severity: warning
+        annotations:
+          summary: "High rate of SMTP rejections"
+          description: "Postfix is rejecting mail connections at high frequency (RBL/relay/greylist)."
