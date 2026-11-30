@@ -17,19 +17,6 @@
     .subtitle { color: #94a3b8; font-size: 0.875rem; margin-left: 1.75rem; }
     .diagram-container { background: rgba(15, 23, 42, 0.5); border-radius: 1rem; border: 1px solid #1e293b; padding: 1.5rem; overflow-x: auto; margin-bottom: 2rem; }
     svg { width: 100%; min-width: 900px; display: block; }
-    .cards { display: grid; grid-template-columns: repeat(auto-fit, minmax(280px, 1fr)); gap: 1rem; }
-    .card { background: rgba(15, 23, 42, 0.5); border-radius: 0.75rem; border: 1px solid #1e293b; padding: 1.25rem; }
-    .card-header { display: flex; align-items: center; gap: 0.5rem; margin-bottom: 0.75rem; }
-    .card-dot { width: 8px; height: 8px; border-radius: 50%; }
-    .card-dot.cyan { background: #22d3ee; }
-    .card-dot.emerald { background: #34d399; }
-    .card-dot.violet { background: #a78bfa; }
-    .card-dot.amber { background: #fbbf24; }
-    .card-dot.rose { background: #fb7185; }
-    .card h3 { font-size: 0.875rem; font-weight: 600; }
-    .card ul { list-style: none; color: #94a3b8; font-size: 0.75rem; }
-    .card li { margin-bottom: 0.375rem; }
-    .footer { text-align: center; margin-top: 1.5rem; color: #475569; font-size: 0.75rem; }
   </style>
 </head>
 <body>
@@ -39,124 +26,38 @@
         <div class="pulse-dot"></div>
         <h1>Mail Security Exporter Flow</h1>
       </div>
-      <p class="subtitle">Observability pipeline from box-mx (MiAB) to Grafana</p>
+      <p class="subtitle">Generic observability pipeline from Mail Host to Grafana</p>
     </div>
-
     <div class="diagram-container">
-      <svg viewBox="0 0 1000 450">
+      <svg xmlns="http://www.w3.org/2000/svg" width="1000" height="450" viewBox="0 0 1000 450">
         <defs>
-          <marker id="arrowhead" markerWidth="10" markerHeight="7" refX="9" refY="3.5" orient="auto">
-            <polygon points="0 0, 10 3.5, 0 7" fill="#64748b" />
-          </marker>
-          <pattern id="grid" width="40" height="40" patternUnits="userSpaceOnUse">
-            <path d="M 40 0 L 0 0 0 40" fill="none" stroke="#1e293b" stroke-width="0.5"/>
-          </pattern>
+          <marker id="arrowhead" markerWidth="10" markerHeight="7" refX="9" refY="3.5" orient="auto"><polygon points="0 0, 10 3.5, 0 7" fill="#64748b" /></marker>
+          <pattern id="grid" width="40" height="40" patternUnits="userSpaceOnUse"><path d="M 40 0 L 0 0 0 40" fill="none" stroke="#1e293b" stroke-width="0.5"/></pattern>
         </defs>
-
+        <rect width="100%" height="100%" fill="#020617"/>
         <rect width="100%" height="100%" fill="url(#grid)" />
-
-        <!-- box-mx Boundary -->
         <rect x="20" y="40" width="360" height="370" rx="12" fill="rgba(251, 191, 36, 0.05)" stroke="#fbbf24" stroke-width="1" stroke-dasharray="8,4"/>
-        <text x="32" y="58" fill="#fbbf24" font-size="10" font-weight="600">box-mx (100.73.22.123)</text>
-
-        <!-- Log Files -->
+        <text x="32" y="58" fill="#fbbf24" font-size="10" font-weight="600">Mail Host (SMTP)</text>
         <rect x="50" y="100" width="110" height="250" rx="6" fill="rgba(30, 41, 59, 0.5)" stroke="#94a3b8" stroke-width="1.5"/>
         <text x="105" y="125" fill="white" font-size="11" font-weight="600" text-anchor="middle">mail.log</text>
-        <text x="105" y="150" fill="#94a3b8" font-size="8" text-anchor="middle">connect from ...</text>
-        <text x="105" y="170" fill="#94a3b8" font-size="8" text-anchor="middle">NOQUEUE: reject ...</text>
-        <text x="105" y="190" fill="#94a3b8" font-size="8" text-anchor="middle">spampd[...]: clean ...</text>
-        <text x="105" y="210" fill="#94a3b8" font-size="8" text-anchor="middle">spampd[...]: spam ...</text>
-
-        <!-- Exporter -->
         <rect x="230" y="180" width="120" height="90" rx="6" fill="rgba(6, 78, 59, 0.4)" stroke="#34d399" stroke-width="1.5"/>
         <text x="290" y="205" fill="white" font-size="11" font-weight="600" text-anchor="middle">mail_exporter.py</text>
-        <text x="290" y="225" fill="#94a3b8" font-size="9" text-anchor="middle">Port :9614</text>
-        <text x="290" y="245" fill="#34d399" font-size="8" text-anchor="middle">Tail & Regex Parse</text>
-        <text x="290" y="260" fill="#34d399" font-size="8" text-anchor="middle">LRU IP Cache</text>
-
-        <!-- Arrows in box-mx -->
+        <text x="290" y="235" fill="#34d399" font-size="8" text-anchor="middle">Tail &amp; Parse</text>
         <line x1="160" y1="225" x2="228" y2="225" stroke="#94a3b8" stroke-width="1.5" marker-end="url(#arrowhead)"/>
-        <text x="194" y="220" fill="#94a3b8" font-size="8" text-anchor="middle">Tail</text>
-
-        <!-- vm01-jkt Boundary -->
         <rect x="480" y="40" width="480" height="370" rx="12" fill="rgba(120, 53, 15, 0.1)" stroke="#fbbf24" stroke-width="1" stroke-dasharray="8,4"/>
-        <text x="492" y="58" fill="#fbbf24" font-size="10" font-weight="600">vm01-jkt (100.73.235.1)</text>
-
-        <!-- Prometheus -->
+        <text x="492" y="58" fill="#fbbf24" font-size="10" font-weight="600">Monitoring Host</text>
         <rect x="520" y="100" width="130" height="90" rx="6" fill="rgba(251, 146, 60, 0.3)" stroke="#fb923c" stroke-width="1.5"/>
         <text x="585" y="125" fill="white" font-size="11" font-weight="600" text-anchor="middle">Prometheus</text>
-        <text x="585" y="145" fill="#94a3b8" font-size="9" text-anchor="middle">Scrape 15s</text>
-        <text x="585" y="165" fill="#fb923c" font-size="8" text-anchor="middle">Job: mail-mx</text>
-
-        <!-- Grafana -->
         <rect x="780" y="100" width="130" height="250" rx="6" fill="rgba(8, 51, 68, 0.4)" stroke="#22d3ee" stroke-width="1.5"/>
         <text x="845" y="125" fill="white" font-size="11" font-weight="600" text-anchor="middle">Grafana</text>
-        <text x="845" y="150" fill="#94a3b8" font-size="8" text-anchor="middle">Dashboard:</text>
-        <text x="845" y="165" fill="#22d3ee" font-size="8" text-anchor="middle">mail_mx_security</text>
-        <text x="845" y="200" fill="#94a3b8" font-size="8" text-anchor="middle">• Stat Overview</text>
-        <text x="845" y="220" fill="#94a3b8" font-size="8" text-anchor="middle">• Traffic Graphs</text>
-        <text x="845" y="240" fill="#94a3b8" font-size="8" text-anchor="middle">• Spam Analysis</text>
-        <text x="845" y="260" fill="#94a3b8" font-size="8" text-anchor="middle">• Top Offenders</text>
-
-        <!-- Alertmanager -->
         <rect x="520" y="260" width="130" height="90" rx="6" fill="rgba(136, 19, 55, 0.4)" stroke="#fb7185" stroke-width="1.5"/>
         <text x="585" y="285" fill="white" font-size="11" font-weight="600" text-anchor="middle">Alertmanager</text>
-        <text x="585" y="305" fill="#94a3b8" font-size="8" text-anchor="middle">Rules:</text>
-        <text x="585" y="325" fill="#fb7185" font-size="8" text-anchor="middle">Down/Spam/Reject</text>
-
-        <!-- NetBird Connection -->
         <line x1="350" y1="225" x2="518" y2="150" stroke="#fbbf24" stroke-width="1.5" stroke-dasharray="5,5" marker-end="url(#arrowhead)"/>
         <text x="434" y="170" fill="#fbbf24" font-size="9" text-anchor="middle" transform="rotate(-25, 434, 170)">HTTP Scrape</text>
-
-        <!-- vm01-jkt Internal flows -->
         <line x1="650" y1="145" x2="778" y2="145" stroke="#22d3ee" stroke-width="1.5" marker-end="url(#arrowhead)"/>
-        <text x="714" y="140" fill="#94a3b8" font-size="8" text-anchor="middle">PromQL</text>
-
         <line x1="585" y1="190" x2="585" y2="258" stroke="#fb7185" stroke-width="1.5" marker-end="url(#arrowhead)"/>
-        <text x="600" y="230" fill="#94a3b8" font-size="8">Alerting</text>
-
-        <!-- Legend -->
-        <text x="750" y="385" fill="white" font-size="10" font-weight="600">Legend</text>
-        <rect x="750" y="395" width="12" height="8" rx="2" fill="rgba(6, 78, 59, 0.4)" stroke="#34d399" stroke-width="1"/>
-        <text x="768" y="403" fill="#94a3b8" font-size="8">Collector</text>
-        <rect x="850" y="395" width="12" height="8" rx="2" fill="rgba(251, 146, 60, 0.3)" stroke="#fb923c" stroke-width="1"/>
-        <text x="868" y="403" fill="#94a3b8" font-size="8">Storage</text>
       </svg>
     </div>
-
-    <div class="cards">
-      <div class="card">
-        <div class="card-header"><div class="card-dot emerald"></div><h3>1. Data Collection</h3></div>
-        <ul>
-          <li>• Python script tails /var/log/mail.log locally</li>
-          <li>• Extracts IP, verdict, and spam scores via regex</li>
-          <li>• Caches top 2000 IPs (LRU) to save memory</li>
-          <li>• Handles log rotation (detects inode changes)</li>
-        </ul>
-      </div>
-      <div class="card">
-        <div class="card-header"><div class="card-dot amber"></div><h3>2. Transport & Scrape</h3></div>
-        <ul>
-          <li>• Exposes metrics on :9614 over NetBird mesh</li>
-          <li>• Prometheus pulls data every 15 seconds</li>
-          <li>• No message-id correlation required (IP on same line)</li>
-          <li>• Minimal resource footprint (~10MB RAM)</li>
-        </ul>
-      </div>
-      <div class="card">
-        <div class="card-header"><div class="card-dot cyan"></div><h3>3. Visualization & Alerts</h3></div>
-        <ul>
-          <li>• 25-panel Grafana security dashboard</li>
-          <li>• Tracks RBL hits, Relay Denied, Greylisting</li>
-          <li>• Heatmap for SpamAssassin score distribution</li>
-          <li>• Alerts for High Spam, Reject Storms, and Down status</li>
-        </ul>
-      </div>
-    </div>
-
-    <p class="footer">
-      Mail Security Exporter Flow • OsirisLab Homelab • 2026
-    </p>
   </div>
 </body>
 </html>
